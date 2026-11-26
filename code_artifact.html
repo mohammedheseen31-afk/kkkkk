@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توصيل & سفر | حجز مواصلات ودليفري سريع</title>
+    <!-- خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBlue: '#0b2545',
+                        brandDark: '#061529',
+                        brandGold: '#f59e0b',
+                        brandGoldHover: '#d97706',
+                        whatsapp: '#25D366',
+                        whatsappHover: '#1ebe5d'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f4f7fa;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, rgba(6, 21, 41, 0.90) 0%, rgba(11, 37, 69, 0.82) 100%),
+                        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* تخصيص شكل السكرول */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="bg-brandDark/95 backdrop-blur-md text-white py-3.5 px-4 md:px-12 flex justify-between items-center sticky top-0 z-50 shadow-lg border-b border-white/10">
+        <a href="#" class="flex items-center gap-2.5">
+            <div class="w-10 h-10 bg-brandGold rounded-xl flex items-center justify-center text-brandDark font-black text-xl shadow-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+                <span class="text-xl md:text-2xl font-black tracking-tight text-white">توصيل <span class="text-brandGold">&</span> سفر</span>
+                <p class="text-[11px] text-slate-300 -mt-1 hidden sm:block">سفر مريح • دليفري فوري</p>
+            </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-200">
+            <a href="#booking-widget" class="hover:text-brandGold transition">احجز رحلتك</a>
+            <a href="#destinations" class="hover:text-brandGold transition">خطوط السير</a>
+            <a href="#fleet-delivery" class="hover:text-brandGold transition">الأسطول والدليفري</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+            <a href="tel:01025888981" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold transition border border-white/15">
+                <svg class="w-4 h-4 text-brandGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                <span dir="ltr">0102 588 8981</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Banner) -->
+    <section class="hero-section text-white pt-12 pb-28 md:pt-16 md:pb-36 px-4 relative">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-brandGold/20 border border-brandGold/40 text-brandGold px-4 py-1.5 rounded-full text-xs md:text-sm font-bold mb-5">
+                <span class="w-2 h-2 rounded-full bg-brandGold animate-ping"></span>
+                <span>رحلات يومية منتظمة & توصيل طلبات 24/7</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black mb-4 leading-tight">
+                سافر براحة وأمان بين <span class="text-brandGold">السويس وجنوب سيناء</span>
+            </h1>
+            <p class="text-slate-200 text-base md:text-lg max-w-2xl mx-auto font-medium">
+                احجز مقعدك أو سيارتك الخاصة في ثوانٍ معدودة، أو اطلب دليفري داخلي يصلك أينما كنت بأسرع وقت.
+            </p>
+        </div>
+    </section>
+
+    <!-- شريط الحجز السريع (Go Bus Style Booking Widget) -->
+    <main id="booking-widget" class="max-w-5xl w-full mx-auto px-4 -mt-20 md:-mt-24 z-20 mb-16">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+            
+            <!-- التبويبات العلوية -->
+            <div class="flex bg-slate-100/80 p-2 gap-2 border-b border-slate-200">
+                <button type="button" id="tab-travel" onclick="switchTab('travel')"
+                    class="flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-sm md:text-base bg-brandBlue text-white shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-5 h-5 text-brandGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                    <span>حجز مواصلات خارجية</span>
+                </button>
+                <button type="button" id="tab-delivery" onclick="switchTab('delivery')"
+                    class="flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-sm md:text-base text-slate-600 hover:bg-white/60 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-5 h-5 text-brandGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    <span>طلب دليفري داخلي</span>
+                </button>
+            </div>
+
+            <!-- 1. نموذج المواصلات الخارجية (تصميم Go Bus) -->
+            <form id="travel-form" class="p-6 md:p-8 fade-in" onsubmit="sendToWhatsApp(event, 'travel')">
+                
+                <!-- الصف الأول: محطة القيام + زر التبديل + محطة الوصول -->
+                <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-end mb-5">
+                    <!-- محطة القيام -->
+                    <div class="md:col-span-5">
+                        <label for="from-city" class="block text-xs font-extrabold text-slate-500 uppercase mb-1.5">محطة القيام (من)</label>
+                        <div class="relative">
+                            <select id="from-city" onchange="updateDestinations()" required
+                                class="w-full pl-4 pr-10 py-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 font-bold text-brandBlue focus:bg-white focus:border-brandGold focus:outline-none transition appearance-none cursor-pointer">
+                                <option value="السويس">السويس</option>
+                                <option value="رأس سدر" selected>رأس سدر</option>
+                            </select>
+                            <span class="absolute right-3.5 top-3.5 text-brandGold pointer-events-none">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- زر تبديل الاتجاهين -->
+                    <div class="md:col-span-1 flex justify-center my-1 md:my-0">
+                        <button type="button" onclick="swapCities()" title="تبديل محطة القيام والوصول"
+                            class="w-11 h-11 rounded-full bg-amber-100 hover:bg-brandGold text-brandBlue hover:text-white flex items-center justify-center transition-all shadow-sm cursor-pointer transform active:rotate-180">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- محطة الوصول -->
+                    <div class="md:col-span-5">
+                        <label for="to-city" class="block text-xs font-extrabold text-slate-500 uppercase mb-1.5">محطة الوصول (إلى)</label>
+                        <div class="relative">
+                            <select id="to-city" required
+                                class="w-full pl-4 pr-10 py-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 font-bold text-brandBlue focus:bg-white focus:border-brandGold focus:outline-none transition appearance-none cursor-pointer">
+                                <!-- يتم تعبئة الخيارات ديناميكياً حسب محطة القيام -->
+                            </select>
+                            <span class="absolute right-3.5 top-3.5 text-green-600 pointer-events-none">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الصف الثاني: التاريخ + نوع السيارة + عدد المقاعد -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+                    <div>
+                        <label for="t-date" class="block text-xs font-extrabold text-slate-500 mb-1.5">تاريخ ووقت السفر <span class="text-red-500">*</span></label>
+                        <input type="datetime-local" id="t-date" required
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-semibold text-sm focus:bg-white focus:border-brandGold focus:outline-none transition">
+                    </div>
+
+                    <div>
+                        <label for="t-service" class="block text-xs font-extrabold text-slate-500 mb-1.5">نوع الخدمة</label>
+                        <select id="t-service"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-bold text-sm text-brandBlue focus:bg-white focus:border-brandGold focus:outline-none transition cursor-pointer">
+                            <option value="ميكروباص سياحي مكيف (فردي)">🚐 ميكروباص سياحي مكيف</option>
+                            <option value="سيارة ملاكي خاصة (VIP)">🚘 سيارة ملاكي خاصة (VIP)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="t-seats" class="block text-xs font-extrabold text-slate-500 mb-1.5">عدد الأفراد / المقاعد</label>
+                        <select id="t-seats"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-bold text-sm text-brandBlue focus:bg-white focus:border-brandGold focus:outline-none transition cursor-pointer">
+                            <option value="1 فرد">1 فرد</option>
+                            <option value="2 أفراد">2 أفراد</option>
+                            <option value="3 أفراد">3 أفراد</option>
+                            <option value="4 أفراد">4 أفراد</option>
+                            <option value="مجموعة / سيارة كاملة">مجموعة / سيارة كاملة</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- الصف الثالث: بيانات الراكب + زر التأكيد -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end pt-3 border-t border-slate-100">
+                    <div>
+                        <label for="t-name" class="block text-xs font-extrabold text-slate-500 mb-1.5">الاسم بالكامل <span class="text-red-500">*</span></label>
+                        <input type="text" id="t-name" placeholder="اكتب اسمك هنا" required
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-semibold text-sm focus:bg-white focus:border-brandGold focus:outline-none transition">
+                    </div>
+
+                    <div>
+                        <label for="t-phone" class="block text-xs font-extrabold text-slate-500 mb-1.5">رقم الموبايل للتأكيد <span class="text-red-500">*</span></label>
+                        <input type="tel" id="t-phone" placeholder="01xxxxxxxxx" required dir="ltr"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-semibold text-sm focus:bg-white focus:border-brandGold focus:outline-none transition text-right">
+                    </div>
+
+                    <div>
+                        <button type="submit"
+                            class="w-full py-3.5 px-6 bg-brandGold hover:bg-brandGoldHover text-brandDark font-black text-base rounded-xl shadow-lg shadow-amber-500/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer">
+                            <span>احجز رحلتك الآن</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- 2. نموذج الدليفري الداخلي -->
+            <form id="delivery-form" class="p-6 md:p-8 hidden fade-in" onsubmit="sendToWhatsApp(event, 'delivery')">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="d-from" class="block text-xs font-extrabold text-slate-500 mb-1.5">مكان استلام الطلب (من) <span class="text-red-500">*</span></label>
+                        <input type="text" id="d-from" placeholder="مثال: مطعم، صيدلية، سوبر ماركت..." required
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-semibold text-sm focus:bg-white focus:border-brandGold focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label for="d-to" class="block text-xs font-extrabold text-slate-500 mb-1.5">عنوان التوصيل (إلى) <span class="text-red-500">*</span></label>
+                        <input type="text" id="d-to" placeholder="المنطقة، الشارع، رقم العمارة" required
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-semibold text-sm focus:bg-white focus:border-brandGold focus:outline-none transition">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="d-details" class="block text-xs font-extrabold text-slate-500 mb-1.5">تفاصيل الطلبات <span class="text-red-500">*</span></label>
+                    <textarea id="d-details" rows="2" placeholder="اكتب قائمة طلباتك بالتفصيل ليقوم المندوب بشرائها وتوصيلها..." required
+                        class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-semibold text-sm focus:bg-white focus:border-brandGold focus:outline-none transition"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end pt-3 border-t border-slate-100">
+                    <div>
+                        <label for="d-name" class="block text-xs font-extrabold text-slate-500 mb-1.5">الاسم <span class="text-red-500">*</span></label>
+                        <input type="text" id="d-name" placeholder="اسم العميل" required
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-semibold text-sm focus:bg-white focus:border-brandGold focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label for="d-phone" class="block text-xs font-extrabold text-slate-500 mb-1.5">رقم الموبايل <span class="text-red-500">*</span></label>
+                        <input type="tel" id="d-phone" placeholder="01xxxxxxxxx" required dir="ltr"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-semibold text-sm focus:bg-white focus:border-brandGold focus:outline-none transition text-right">
+                    </div>
+                    <div>
+                        <button type="submit"
+                            class="w-full py-3.5 px-6 bg-whatsapp hover:bg-whatsappHover text-white font-black text-base rounded-xl shadow-lg shadow-whatsapp/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer">
+                            <span>اطلب الدليفري الآن</span>
+                            <span>🛵</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </main>
+
+    <!-- قسم الوجهات وخطوط السير بالصور (Destinations Gallery) -->
+    <section id="destinations" class="max-w-6xl mx-auto px-4 mb-20">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-10 text-center md:text-right">
+            <div>
+                <span class="text-brandGold font-extrabold text-sm">وجهاتنا المميزة</span>
+                <h2 class="text-2xl md:text-4xl font-black text-brandBlue mt-1">اختر وجهتك بضغطة واحدة</h2>
+            </div>
+            <p class="text-slate-500 text-sm md:text-base mt-2 md:mt-0 max-w-md">
+                اضغط على "احجز هذا الخط" وسيتم تجهيز بيانات الرحلة تلقائياً في نموذج الحجز بالأعلى.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- بطاقة 1: السويس -> رأس سدر -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group border border-slate-100 flex flex-col">
+                <div class="relative h-48 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" 
+                         alt="شواطئ رأس سدر" 
+                         onerror="this.src='https://placehold.co/600x400/0b2545/f59e0b?text=Ras+Sudr'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brandDark/80 via-transparent to-transparent"></div>
+                    <span class="absolute top-3 right-3 bg-brandGold text-brandDark text-xs font-black px-3 py-1 rounded-full shadow">الأكثر طلباً</span>
+                    <div class="absolute bottom-3 right-4 text-white">
+                        <p class="text-xs text-slate-300">من السويس إلى</p>
+                        <h3 class="text-xl font-black">رأس سدر</h3>
+                    </div>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <p class="text-slate-600 text-xs leading-relaxed mb-4">
+                        انطلق من السويس إلى أجمل شواطئ ومنتجعات رأس سدر في سيارات حديثة ومكيفة بالكامل.
+                    </p>
+                    <button type="button" onclick="quickSelectRoute('السويس', 'رأس سدر')"
+                        class="w-full py-2.5 px-4 bg-slate-100 hover:bg-brandBlue text-brandBlue hover:text-white font-bold text-sm rounded-xl transition-colors cursor-pointer">
+                        احجز هذا الخط ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقة 2: رأس سدر -> السويس -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group border border-slate-100 flex flex-col">
+                <div class="relative h-48 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=800&q=80" 
+                         alt="السويس" 
+                         onerror="this.src='https://placehold.co/600x400/0b2545/f59e0b?text=Suez'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brandDark/80 via-transparent to-transparent"></div>
+                    <span class="absolute top-3 right-3 bg-white/90 text-brandBlue text-xs font-black px-3 py-1 rounded-full shadow">مواعيد مرنة</span>
+                    <div class="absolute bottom-3 right-4 text-white">
+                        <p class="text-xs text-slate-300">من رأس سدر إلى</p>
+                        <h3 class="text-xl font-black">السويس</h3>
+                    </div>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <p class="text-slate-600 text-xs leading-relaxed mb-4">
+                        رحلات عودة يومية منتظمة من رأس سدر إلى قلب مدينة السويس مع التزام تام بالمواعيد.
+                    </p>
+                    <button type="button" onclick="quickSelectRoute('رأس سدر', 'السويس')"
+                        class="w-full py-2.5 px-4 bg-slate-100 hover:bg-brandBlue text-brandBlue hover:text-white font-bold text-sm rounded-xl transition-colors cursor-pointer">
+                        احجز هذا الخط ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقة 3: رأس سدر -> الطور -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group border border-slate-100 flex flex-col">
+                <div class="relative h-48 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80" 
+                         alt="طريق الطور جنوب سيناء" 
+                         onerror="this.src='https://placehold.co/600x400/0b2545/f59e0b?text=El+Tor'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brandDark/80 via-transparent to-transparent"></div>
+                    <span class="absolute top-3 right-3 bg-white/90 text-brandBlue text-xs font-black px-3 py-1 rounded-full shadow">سفر مريح</span>
+                    <div class="absolute bottom-3 right-4 text-white">
+                        <p class="text-xs text-slate-300">من رأس سدر إلى</p>
+                        <h3 class="text-xl font-black">الطور</h3>
+                    </div>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <p class="text-slate-600 text-xs leading-relaxed mb-4">
+                        توصيل مباشر وسريع من رأس سدر إلى مدينة الطور عاصمة جنوب سيناء بأفضل الأسعار.
+                    </p>
+                    <button type="button" onclick="quickSelectRoute('رأس سدر', 'الطور')"
+                        class="w-full py-2.5 px-4 bg-slate-100 hover:bg-brandBlue text-brandBlue hover:text-white font-bold text-sm rounded-xl transition-colors cursor-pointer">
+                        احجز هذا الخط ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقة 4: رأس سدر -> شرم الشيخ -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group border border-slate-100 flex flex-col">
+                <div class="relative h-48 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" 
+                         alt="شرم الشيخ البحر الأحمر" 
+                         onerror="this.src='https://placehold.co/600x400/0b2545/f59e0b?text=Sharm+El+Sheikh'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brandDark/80 via-transparent to-transparent"></div>
+                    <span class="absolute top-3 right-3 bg-brandGold text-brandDark text-xs font-black px-3 py-1 rounded-full shadow">رحلات VIP</span>
+                    <div class="absolute bottom-3 right-4 text-white">
+                        <p class="text-xs text-slate-300">من رأس سدر إلى</p>
+                        <h3 class="text-xl font-black">شرم الشيخ</h3>
+                    </div>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <p class="text-slate-600 text-xs leading-relaxed mb-4">
+                        استمتع برحلة مريحة وآمنة من رأس سدر إلى مدينة السلام شرم الشيخ مع سائقين محترفين.
+                    </p>
+                    <button type="button" onclick="quickSelectRoute('رأس سدر', 'شرم الشيخ')"
+                        class="w-full py-2.5 px-4 bg-slate-100 hover:bg-brandBlue text-brandBlue hover:text-white font-bold text-sm rounded-xl transition-colors cursor-pointer">
+                        احجز هذا الخط ➔
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- قسم الأسطول والدليفري والمميزات (Fleet & Delivery Showcase) -->
+    <section id="fleet-delivery" class="bg-white py-16 px-4 border-t border-slate-200/80">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brandGold font-extrabold text-sm">لماذا تختار توصيل & سفر؟</span>
+                <h2 class="text-2xl md:text-4xl font-black text-brandBlue mt-1">خدمة متكاملة تلبّي جميع احتياجاتك</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- كارت الأسطول -->
+                <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/70 flex flex-col sm:flex-row">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80" 
+                         alt="سيارات حديثة ومكيفة" 
+                         onerror="this.src='https://placehold.co/400x400/0b2545/ffffff?text=Modern+Cars'"
+                         class="w-full sm:w-48 h-48 sm:h-auto object-cover">
+                    <div class="p-6 flex flex-col justify-center">
+                        <span class="text-xs font-extrabold text-brandGold mb-1">المواصلات الخارجية</span>
+                        <h3 class="text-xl font-black text-brandBlue mb-2">سيارات حديثة ومكيفة</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            نوفر لك خيارات متنوعة تناسب احتياجك، سواء حجز مقعد فردي في ميكروباص سياحي أو حجز سيارة ملاكي خاصة لك ولعائلتك.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- كارت الدليفري -->
+                <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/70 flex flex-col sm:flex-row">
+                    <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=600&q=80" 
+                         alt="خدمة الدليفري السريع" 
+                         onerror="this.src='https://placehold.co/400x400/0b2545/ffffff?text=Fast+Delivery'"
+                         class="w-full sm:w-48 h-48 sm:h-auto object-cover">
+                    <div class="p-6 flex flex-col justify-center">
+                        <span class="text-xs font-extrabold text-green-600 mb-1">الدليفري الداخلي</span>
+                        <h3 class="text-xl font-black text-brandBlue mb-2">توصيل فوري لكل طلباتك</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            مطاعم، سوبر ماركت، صيدليات، أو توصيل طرود وأوراق هامة. مندوبونا جاهزون لخدمتك في أسرع وقت وبأعلى درجات الأمانة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 مميزات سريعة -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="w-12 h-12 bg-blue-100 text-brandBlue rounded-2xl flex items-center justify-center mx-auto mb-3 font-black text-xl">⏱️</div>
+                    <h4 class="font-extrabold text-brandBlue text-sm md:text-base">التزام بالمواعيد</h4>
+                    <p class="text-xs text-slate-500 mt-1">انطلاق ووصول في الموعد المحدد</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="w-12 h-12 bg-amber-100 text-brandGold rounded-2xl flex items-center justify-center mx-auto mb-3 font-black text-xl">❄️</div>
+                    <h4 class="font-extrabold text-brandBlue text-sm md:text-base">تكييف وراحة تامة</h4>
+                    <p class="text-xs text-slate-500 mt-1">سيارات مجهزة لراحة المسافرين</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center mx-auto mb-3 font-black text-xl">📲</div>
+                    <h4 class="font-extrabold text-brandBlue text-sm md:text-base">حجز فوري واتساب</h4>
+                    <p class="text-xs text-slate-500 mt-1">تأكيد سريع بدون تعقيدات</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-3 font-black text-xl">🛡️</div>
+                    <h4 class="font-extrabold text-brandBlue text-sm md:text-base">أمان وثقة</h4>
+                    <p class="text-xs text-slate-500 mt-1">سائقون ومناديب على أعلى مستوى</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-brandDark text-slate-300 py-10 px-4 mt-auto border-t border-slate-800">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-right">
+            <div>
+                <div class="text-2xl font-black text-white mb-1">توصيل <span class="text-brandGold">&</span> سفر</div>
+                <p class="text-xs text-slate-400">خدمة المواصلات الخارجية (السويس - رأس سدر - الطور - شرم الشيخ) والدليفري الداخلي.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+                <span class="text-xs text-slate-400">للحجز والاستفسار المباشر:</span>
+                <a href="https://wa.me/201025888981" target="_blank" dir="ltr"
+                   class="bg-whatsapp hover:bg-whatsappHover text-white font-extrabold px-5 py-2.5 rounded-xl text-sm transition shadow-lg">
+                    WhatsApp: 0102 588 8981
+                </a>
+            </div>
+        </div>
+        <div class="text-center text-xs text-slate-500 mt-8 pt-6 border-t border-white/10">
+            جميع الحقوق محفوظة &copy; 2026 - توصيل & سفر
+        </div>
+    </footer>
+
+    <!-- زر واتساب عائم للتواصل السريع (Floating WhatsApp Button) -->
+    <a href="https://wa.me/201025888981?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%84%D8%A7%D8%AA" 
+       target="_blank" 
+       title="تواصل معنا مباشرة عبر واتساب"
+       class="fixed bottom-5 left-5 z-50 bg-whatsapp hover:bg-whatsappHover text-white p-3.5 md:px-5 md:py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-transform hover:scale-105 group">
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+        <span class="hidden md:inline font-bold text-sm">تواصل واتساب</span>
+    </a>
+
+    <!-- إشعار تفاعلي مخصص -->
+    <div id="toast-msg" class="fixed bottom-5 right-5 bg-brandDark text-white px-5 py-3.5 rounded-2xl shadow-2xl border-r-4 border-brandGold transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <span class="text-brandGold text-lg">✓</span>
+        <span id="toast-text" class="text-sm font-bold">تم تحديث الوجهة بنجاح!</span>
+    </div>
+
+    <script>
+        // رقم الواتساب المربوط بالحجوزات
+        const WHATSAPP_NUMBER = "201025888981";
+
+        // خريطة الوجهات المتاحة لكل محطة قيام
+        const ROUTES_MAP = {
+            "السويس": ["رأس سدر"],
+            "رأس سدر": ["السويس", "الطور", "شرم الشيخ"]
+        };
+
+        /**
+         * تحديث قائمة محطات الوصول بناءً على محطة القيام المختارة
+         */
+        function updateDestinations(preferredDestination = null) {
+            const fromSelect = document.getElementById('from-city');
+            const toSelect = document.getElementById('to-city');
+            const selectedFrom = fromSelect.value;
+            const availableDestinations = ROUTES_MAP[selectedFrom] || [];
+
+            toSelect.innerHTML = "";
+            availableDestinations.forEach(dest => {
+                const option = document.createElement('option');
+                option.value = dest;
+                option.textContent = dest;
+                toSelect.appendChild(option);
+            });
+
+            if (preferredDestination && availableDestinations.includes(preferredDestination)) {
+                toSelect.value = preferredDestination;
+            }
+        }
+
+        /**
+         * زر تبديل محطة القيام والوصول (مثل Go Bus)
+         */
+        function swapCities() {
+            const fromSelect = document.getElementById('from-city');
+            const toSelect = document.getElementById('to-city');
+            const currentFrom = fromSelect.value;
+            const currentTo = toSelect.value;
+
+            // التحقق إذا كانت محطة الوصول الحالية متاحة كمحطة قيام
+            if (ROUTES_MAP[currentTo]) {
+                fromSelect.value = currentTo;
+                updateDestinations(currentFrom);
+                showToast(`تم تبديل الاتجاه: من ${currentTo} إلى ${currentFrom}`);
+            } else {
+                // إذا كانت الوجهة (الطور أو شرم الشيخ) يتم التبديل الافتراضي بين رأس سدر والسويس
+                fromSelect.value = "رأس سدر";
+                updateDestinations("السويس");
+                showToast("تم ضبط الاتجاه: من رأس سدر إلى السويس");
+            }
+        }
+
+        /**
+         * اختيار خط سير سريع من بطاقات الوجهات بالأسفل
+         */
+        function quickSelectRoute(fromCity, toCity) {
+            switchTab('travel');
+            const fromSelect = document.getElementById('from-city');
+            fromSelect.value = fromCity;
+            updateDestinations(toCity);
+
+            document.getElementById('booking-widget').scrollIntoView({ behavior: 'smooth' });
+            showToast(`تم تحديد الرحلة: من ${fromCity} إلى ${toCity}`);
+        }
+
+        /**
+         * التبديل بين تبويب المواصلات الخارجية وتبويب الدليفري الداخلي
+         */
+        function switchTab(tab) {
+            const travelTab = document.getElementById('tab-travel');
+            const deliveryTab = document.getElementById('tab-delivery');
+            const travelForm = document.getElementById('travel-form');
+            const deliveryForm = document.getElementById('delivery-form');
+
+            if (tab === 'travel') {
+                travelTab.className = "flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-sm md:text-base bg-brandBlue text-white shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer";
+                deliveryTab.className = "flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-sm md:text-base text-slate-600 hover:bg-white/60 transition-all flex items-center justify-center gap-2 cursor-pointer";
+                travelForm.classList.remove('hidden');
+                deliveryForm.classList.add('hidden');
+            } else {
+                deliveryTab.className = "flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-sm md:text-base bg-brandBlue text-white shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer";
+                travelTab.className = "flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-sm md:text-base text-slate-600 hover:bg-white/60 transition-all flex items-center justify-center gap-2 cursor-pointer";
+                deliveryForm.classList.remove('hidden');
+                travelForm.classList.add('hidden');
+            }
+        }
+
+        /**
+         * إظهار رسالة تنبيه لطيفة
+         */
+        function showToast(text) {
+            const toast = document.getElementById('toast-msg');
+            document.getElementById('toast-text').textContent = text;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        /**
+         * إرسال تفاصيل الحجز أو الطلب إلى واتساب مباشرة
+         */
+        function sendToWhatsApp(event, type) {
+            event.preventDefault();
+            let message = "";
+
+            if (type === 'travel') {
+                const fromCity = document.getElementById('from-city').value;
+                const toCity = document.getElementById('to-city').value;
+                const rawDate = document.getElementById('t-date').value;
+                const formattedDate = rawDate ? rawDate.replace('T', ' الساعة ') : 'غير محدد';
+                const service = document.getElementById('t-service').value;
+                const seats = document.getElementById('t-seats').value;
+                const name = document.getElementById('t-name').value.trim();
+                const phone = document.getElementById('t-phone').value.trim();
+
+                message = `*حجز رحلة مواصلات خارجية* 🚐✨\n` +
+                          `━━━━━━━━━━━━━━━\n` +
+                          `🛫 *محطة القيام:* ${fromCity}\n` +
+                          `🛬 *محطة الوصول:* ${toCity}\n` +
+                          `📅 *موعد السفر:* ${formattedDate}\n` +
+                          `🚘 *نوع الخدمة:* ${service}\n` +
+                          `👥 *عدد الأفراد:* ${seats}\n` +
+                          `━━━━━━━━━━━━━━━\n` +
+                          `👤 *الاسم:* ${name}\n` +
+                          `📱 *رقم الموبايل:* ${phone}`;
+            } else {
+                const from = document.getElementById('d-from').value.trim();
+                const to = document.getElementById('d-to').value.trim();
+                const details = document.getElementById('d-details').value.trim();
+                const name = document.getElementById('d-name').value.trim();
+                const phone = document.getElementById('d-phone').value.trim();
+
+                message = `*طلب دليفري داخلي جديد* 🛵📦\n` +
+                          `━━━━━━━━━━━━━━━\n` +
+                          `🏪 *الاستلام من:* ${from}\n` +
+                          `🏠 *التوصيل إلى:* ${to}\n` +
+                          `📝 *تفاصيل الطلب:* ${details}\n` +
+                          `━━━━━━━━━━━━━━━\n` +
+                          `👤 *الاسم:* ${name}\n` +
+                          `📱 *رقم الموبايل:* ${phone}`;
+            }
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // تهيئة الوجهات عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            updateDestinations("السويس");
+        });
+    </script>
+</body>
+</html>
